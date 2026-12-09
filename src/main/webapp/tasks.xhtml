@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+    <title>TaskBoard</title>
+    <h:outputStylesheet library="css" name="style.css" />
+</h:head>
+<h:body>
+    <ui:include src="/WEB-INF/header.xhtml" />
+
+    <main>
+        <h1>Task list</h1>
+
+        <div class="columns">
+
+            <section class="column">
+                <h2>TODO</h2>
+                <ui:repeat var="task" value="#{taskListBean.todoTasks}">
+                    <article class="task">
+                        <a href="details.xhtml?id=#{task.id}">#{task.id}. #{task.name}</a>
+                        <p>#{task.description}</p>
+                    </article>
+                </ui:repeat>
+            </section>
+
+            <section class="column">
+                <h2>DOING</h2>
+                <ui:repeat var="task" value="#{taskListBean.doingTasks}">
+                    <article class="task">
+                        <a href="details.xhtml?id=#{task.id}">#{task.id}. #{task.name}</a>
+                        <p>#{task.description}</p>
+                    </article>
+                </ui:repeat>
+            </section>
+
+            <section class="column">
+                <h2>DONE</h2>
+                <ui:repeat var="task" value="#{taskListBean.doneTasks}">
+                    <article class="task">
+                        <a href="details.xhtml?id=#{task.id}">#{task.id}. #{task.name}</a>
+                        <p>#{task.description}</p>
+                    </article>
+                </ui:repeat>
+            </section>
+
+        </div>
+    </main>
+
+    <ui:include src="/WEB-INF/footer.xhtml" />
+</h:body>
+</html>
