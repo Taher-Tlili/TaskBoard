@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+    <title>New task - TaskBoard</title>
+    <h:outputStylesheet library="css" name="style.css" />
+</h:head>
+<h:body>
+    <ui:include src="/WEB-INF/header.xhtml" />
+
+    <main>
+        <h1>New task</h1>
+
+        <h:form styleClass="task-form">
+
+            <div class="field">
+                <h:outputLabel for="name" value="Task name:" />
+                <h:inputText id="name" value="#{newTaskBean.name}" />
+                <h:message for="name" styleClass="error" />
+            </div>
+
+            <div class="field">
+                <h:outputLabel for="description" value="Task description:" />
+                <h:inputTextarea id="description" value="#{newTaskBean.description}"
+                                 rows="5" cols="40" />
+                <h:message for="description" styleClass="error" />
+            </div>
+
+            <div class="field">
+                <h:outputLabel for="status" value="Task status:" />
+                <h:selectOneMenu id="status" value="#{newTaskBean.status}">
+                    <f:selectItems value="#{newTaskBean.statuses}"
+                                   var="s" itemValue="#{s}" itemLabel="#{s}" />
+                </h:selectOneMenu>
+            </div>
+
+            <h:commandButton value="Create Task" action="#{newTaskBean.create}"
+                             styleClass="btn btn-primary" />
+            <h:commandButton value="Cancel" action="#{newTaskBean.cancel}"
+                             immediate="true" styleClass="btn btn-secondary" />
+
+        </h:form>
+    </main>
+
+    <ui:include src="/WEB-INF/footer.xhtml" />
+</h:body>
+</html>
