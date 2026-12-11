@@ -71,3 +71,41 @@ footer {
     border-top: 1px solid #cccccc;
     font-size: 0.85rem;
 }
+.task-form .field {
+    margin-bottom: 16px;
+}
+
+.task-form label {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.task-form input[type="text"],
+.task-form textarea,
+.task-form select {
+    padding: 6px;
+    min-width: 280px;
+}
+
+.error {
+    color: #dc3545;
+    font-size: 0.85rem;
+    margin-left: 8px;
+}
+
+.btn {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 4px;
+    color: #ffffff;
+    cursor: pointer;
+    margin-right: 10px;
+}
+
+.btn-primary {
+    background: #0d6efd;
+}
+
+.btn-secondary {
+    background: #6c757d;
+}
