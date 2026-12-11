@@ -71,6 +71,7 @@ footer {
     border-top: 1px solid #cccccc;
     font-size: 0.85rem;
 }
+
 .task-form .field {
     margin-bottom: 16px;
 }
@@ -108,4 +109,7 @@ footer {
 
 .btn-secondary {
     background: #6c757d;
+}
+.btn-danger {
+    background: #dc3545;
 }

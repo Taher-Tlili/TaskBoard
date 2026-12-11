@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+
+<f:metadata>
+    <f:viewParam name="id" value="#{detailTaskBean.id}" />
+    <f:viewAction action="#{detailTaskBean.onload}" />
+</f:metadata>
+
+<h:head>
+    <title>Task details - TaskBoard</title>
+    <h:outputStylesheet library="css" name="style.css" />
+</h:head>
+<h:body>
+    <ui:include src="/WEB-INF/header.xhtml" />
+
+    <main>
+        <h1>Task details</h1>
+
+        <h:panelGroup layout="block" rendered="#{not detailTaskBean.found}">
+            <p class="error">Cette tâche n'existe pas.</p>
+            <a href="tasks.xhtml">Retour à la liste</a>
+        </h:panelGroup>
+
+        <h:form styleClass="task-form" rendered="#{detailTaskBean.found}">
+
+            <p>Identifiant : #{detailTaskBean.id}</p>
+
+            <div class="field">
+                <h:outputLabel for="name" value="Task name:" />
+                <h:inputText id="name" value="#{detailTaskBean.name}" />
+                <h:message for="name" styleClass="error" />
+            </div>
+
+            <div class="field">
+                <h:outputLabel for="description" value="Task description:" />
+                <h:inputTextarea id="description" value="#{detailTaskBean.description}"
+                                 rows="5" cols="40" />
+                <h:message for="description" styleClass="error" />
+            </div>
+
+            <div class="field">
+                <h:outputLabel for="status" value="Task status:" />
+                <h:selectOneMenu id="status" value="#{detailTaskBean.status}">
+                    <f:selectItems value="#{detailTaskBean.statuses}"
+                                   var="s" itemValue="#{s}" itemLabel="#{s}" />
+                </h:selectOneMenu>
+            </div>
+
+            <h:commandButton value="Update" action="#{detailTaskBean.update}"
+                             styleClass="btn btn-primary" />
+            <h:commandButton value="Delete Task" action="#{detailTaskBean.delete}"
+                             immediate="true" styleClass="btn btn-danger" />
+            <h:commandButton value="Cancel" action="#{detailTaskBean.cancel}"
+                             immediate="true" styleClass="btn btn-secondary" />
+
+        </h:form>
+    </main>
+
+    <ui:include src="/WEB-INF/footer.xhtml" />
+</h:body>
+</html>
